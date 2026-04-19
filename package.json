@@ -1,0 +1,21 @@
+{
+  "name": "malik-watches-monorepo",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Malik Curated Watches - A luxury watch store with frontend and backend",
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w frontend\" \"npm run dev -w backend\"",
+    "build": "npm run build -w frontend && npm run build -w backend",
+    "install": "npm install && npm install -w frontend && npm install -w backend",
+    "clean": "npm run clean -w frontend && rm -rf backend/dist && rm -rf backend/node_modules dist .next",
+    "lint": "npm run lint -w frontend && npm run lint -w backend"
+  },
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
